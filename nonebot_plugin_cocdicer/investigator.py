@@ -1,5 +1,5 @@
 import random
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 build_dict = {64: -2, 84: -1, 124: 0, 164: 1, 204: 2, 284: 3, 364: 4, 444: 5, 524: 6}
@@ -24,35 +24,26 @@ def randattr(time: int = 3, ex: int = 0):
 
 
 class Investigator(BaseModel):
-    name: str
-    age: int
-    str_field: int = Field(alias="str")
-    con: int
-    siz: int
-    dex: int
-    app: int
-    int_field: int = Field(alias="int")
-    pow: int
-    edu: int
-    luc: int
-    san: int
-    skills: dict[str, int] = {}
+    model_config = ConfigDict(populate_by_name=True)
+
+    name: str = "佚名调查员"
+    age: int = 20
+    str_field: int = Field(default_factory=randattr, alias="str")
+    con: int = Field(default_factory=randattr)
+    siz: int = Field(default_factory=lambda: randattr(2, 6))
+    dex: int = Field(default_factory=randattr)
+    app: int = Field(default_factory=randattr)
+    int_field: int = Field(default_factory=lambda: randattr(2, 6), alias="int")
+    pow: int = Field(default_factory=randattr)
+    edu: int = Field(default_factory=lambda: randattr(2, 6))
+    luc: int = Field(default_factory=randattr)
+    san: int = 0
+    skills: dict[str, int] = Field(default_factory=dict)
 
     def __init__(self, **data) -> None:
-        self.name = "佚名调查员"
-        self.age = 20
-        self.str_field = randattr()
-        self.con = randattr()
-        self.siz = randattr(2, 6)
-        self.dex = randattr()
-        self.app = randattr()
-        self.int_field = randattr(2, 6)
-        self.pow = randattr()
-        self.edu = randattr(2, 6)
-        self.luc = randattr()
-        self.san = self.pow
-        self.skills = {}
         super().__init__(**data)
+        if "san" not in data:
+            self.san = self.pow
 
     def body_build(self) -> int:
         build = self.str_field + self.con
