@@ -63,18 +63,21 @@ nonebot.load_plugin("nonebot_plugin_cocdicer")
 以下指令中 `<expr>` 均指骰子表达式，`[xx]` 表示 int ，具体可以参照 [diro](https://github.com/abrahum/diro) 以及 [onedice](https://github.com/OlivOS-Team/onedice)
 
 ```
-.r<expr>#[times] [anum]
+.r<expr>[#times] [anum]
 ```
 
 - #：多轮投掷指令，# 后接数字即可设定多轮投掷。
-- anum：检定数值（后续将会支持属性检定）
+- anum：可选的检定数值，与表达式或次数之间用空格分隔。
 
 > 举几个栗子：
-> - `.rdbba#2 70`：两次投掷 1D100 ，附加两个奖励骰，判定值为70；
-> - `.ra2d8+10 70`：2D8+10，由于非D100，判定将被忽略。
+> - `.r1d100`：投掷一个百面骰，简写为 `.rd`。
+> - `.rd 70`：投掷一个百面骰，以 70 为检定值。
+> - `.rd#2 70`：连续检定两次，每次的检定值为 70。
+> - `.rdb 70` 和 `.rdp 70`：分别附加一个奖励骰和一个惩罚骰。
+> - `.r2d6+3`：投掷两个六面骰，点数之和加 3。
 
 ```
-.rh<expr>#<times> <anum>
+.rh<expr>[#times] [anum]
 ```
 
 除了是暗投，应该和 .r 完全一致
